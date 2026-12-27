@@ -4,6 +4,8 @@
 
 **Finding:** Using only orbital period and radius, a k-NN classifier (k \= 1\) identifies how a planet was discovered 87.4% of the time, versus 80.0% for always guessing "Transit". Most mistakes are close-in giant planets, which both transit and radial-velocity surveys find.
 
+![Period vs radius](figures/period_vs_radius.png)
+
 ## Data
 
 NASA Exoplanet Archive, Planetary Systems Composite Parameters table (`pscomppars`), pulled Dec 24, 2026 via the archive's TAP service. 6,488 confirmed planets; 6,083 with both orbital period and radius.
@@ -25,10 +27,13 @@ NASA Exoplanet Archive, Planetary Systems Composite Parameters table (`pscomppar
 
 Recall by method (test set): Transit 894/961 (93%), Radial Velocity 153/234 (65%), Imaging 3/5, Microlensing 0/2.
 
+![Confusion matrix](figures/confusion_matrix.png)
+
 &nbsp;
 
 My from-scratch version predicts the test set in about 0.5 s; scikit-learn takes about 7 ms, roughly 67x faster, because it runs compiled code and a smarter neighbor search instead of a Python loop.
 
+![Discoveries per year](figures/discoveries_per_year.png)
 ## What it means
 
 Transits favor small planets on short orbits, because a planet has to pass in front of its star, and that gets less likely the farther out it orbits. Radial velocity favors heavy planets and reaches longer orbits. So the known catalog leans toward close-in planets, and the two methods overlap on close-in giants, which is exactly where the model gets confused. A second bias: microlensing and imaging find distant planets, but most have no measured radius, so requiring radius dropped most of them from the model.
